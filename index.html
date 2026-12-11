@@ -1,0 +1,917 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f2e9">
+  <meta name="description" content="BOOKVERSE — A universe of books, personalized for you.">
+  <title>BOOKVERSE — A universe of books</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app-loading" class="app-loading" role="status" aria-label="Loading BOOKVERSE">
+    <div class="loading-skeleton" aria-hidden="true">
+      <span class="loading-skeleton-brand"></span>
+      <span class="loading-skeleton-title"></span>
+      <span class="loading-skeleton-line"></span>
+      <span class="loading-skeleton-search"></span>
+      <span class="loading-skeleton-cards"></span>
+    </div>
+    <span class="sr-only">Loading BOOKVERSE library…</span>
+  </div>
+  <header class="site-header" inert>
+    <a class="brand" href="#home" aria-label="BOOKVERSE home">
+      <span class="brand-mark" aria-hidden="true">B</span>
+      <span>BOOKVERSE</span>
+    </a>
+    <nav class="primary-nav" aria-label="Main navigation">
+      <a href="#home">Home</a>
+      <a href="#discover">Discover</a>
+      <a href="#matchmaker">AI Matchmaker</a>
+      <a href="#dna">Book DNA</a>
+      <a href="#journeys">Journeys</a>
+      <a href="#syllabus">Syllabus Matcher</a>
+      <a href="#careers">Careers</a>
+      <a href="#gems">Hidden Gems</a>
+      <a href="#shelf">My Shelf</a>
+      <a href="#challenges">Challenges</a>
+      <a href="#circles">Circles</a>
+      <a id="nav-admin" href="#admin" hidden>Admin</a>
+    </nav>
+    <div id="auth-nav" class="auth-nav" aria-label="Account"></div>
+    <button class="theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="false">
+      <span class="theme-icon" aria-hidden="true">☾</span>
+      <span class="theme-label">Dark mode</span>
+    </button>
+  </header>
+
+  <main id="main-content" inert aria-busy="true">
+    <section id="page-home" class="page-section page-home" aria-labelledby="heading-home">
+      <div class="home-hero">
+        <div class="home-hero-glow" aria-hidden="true"></div>
+        <div class="home-floating-books" aria-hidden="true">
+          <span class="floating-book floating-book-a"></span>
+          <span class="floating-book floating-book-b"></span>
+          <span class="floating-book floating-book-c"></span>
+          <span class="floating-book floating-book-d"></span>
+        </div>
+        <div class="home-hero-content">
+          <p class="eyebrow">YOUR CAMPUS LIBRARY, REIMAGINED</p>
+          <h1 id="heading-home">Find a book that<br><em>moves you forward.</em></h1>
+          <p id="home-greeting" class="home-greeting" hidden></p>
+          <p class="home-subtitle">Discover books based on your interests, subjects and ambitions.</p>
+          <form id="home-search-form" class="home-search-form" role="search" autocomplete="off">
+            <label class="sr-only" for="home-search">Search books, subjects, and authors</label>
+            <span class="home-search-icon" aria-hidden="true">⌕</span>
+            <input id="home-search" type="search" placeholder="Search books, subjects, authors..." aria-controls="home-search-suggestions" aria-expanded="false" aria-autocomplete="list">
+            <button type="submit">Explore your library <span aria-hidden="true">↗</span></button>
+            <div id="home-search-suggestions" class="search-suggestions" role="listbox" aria-label="Search suggestions" hidden></div>
+          </form>
+          <p class="home-search-hint">Try “data science”, “Jane Austen”, or “databases”</p>
+        </div>
+      </div>
+
+      <div class="home-dashboard">
+        <section class="home-features" aria-labelledby="home-features-heading">
+          <div class="home-section-heading">
+            <div><p class="eyebrow">A BETTER WAY TO READ</p><h2 id="home-features-heading">Explore your possibilities</h2></div>
+          </div>
+          <div class="feature-grid">
+            <a class="feature-card" href="#matchmaker"><span class="feature-icon" aria-hidden="true">✦</span><span class="feature-card-copy"><strong>AI Recommendations</strong><small>Find books shaped around you.</small></span><span class="feature-arrow" aria-hidden="true">↗</span></a>
+            <a class="feature-card" href="#dna"><span class="feature-icon" aria-hidden="true">◉</span><span class="feature-card-copy"><strong>Book DNA</strong><small>Discover your reader type.</small></span><span class="feature-arrow" aria-hidden="true">↗</span></a>
+            <a class="feature-card" href="#journeys"><span class="feature-icon" aria-hidden="true">⌁</span><span class="feature-card-copy"><strong>Reading Journey</strong><small>Follow a path, one book at a time.</small></span><span class="feature-arrow" aria-hidden="true">↗</span></a>
+            <a class="feature-card" href="#syllabus"><span class="feature-icon" aria-hidden="true">▤</span><span class="feature-card-copy"><strong>Syllabus Matcher</strong><small>Connect class topics to books.</small></span><span class="feature-arrow" aria-hidden="true">↗</span></a>
+            <a class="feature-card" href="#careers"><span class="feature-icon" aria-hidden="true">↗</span><span class="feature-card-copy"><strong>Book-to-Career</strong><small>Read toward what comes next.</small></span><span class="feature-arrow" aria-hidden="true">↗</span></a>
+            <a class="feature-card" href="#discover?mode=mood"><span class="feature-icon" aria-hidden="true">☼</span><span class="feature-card-copy"><strong>Mood Discovery</strong><small>Choose a feeling; find a read.</small></span><span class="feature-arrow" aria-hidden="true">↗</span></a>
+          </div>
+        </section>
+
+        <section class="home-recommendations" aria-labelledby="recommended-heading">
+          <div class="home-section-heading">
+            <div><p class="eyebrow">A PLACE TO BEGIN</p><h2 id="recommended-heading">Recommended for you</h2><p id="recommendation-context" class="section-subtitle"></p></div>
+            <div class="carousel-controls">
+              <button id="recommended-prev" type="button" aria-label="Scroll recommendations backward">←</button>
+              <button id="recommended-next" type="button" aria-label="Scroll recommendations forward">→</button>
+            </div>
+          </div>
+          <div id="recommended-list" class="book-carousel" aria-label="Recommended books"></div>
+        </section>
+
+        <section class="home-gems" aria-labelledby="home-gems-heading">
+          <div class="home-section-heading">
+            <div><p class="eyebrow">WORTH THE DISCOVERY</p><h2 id="home-gems-heading">Hidden gems</h2><p class="section-subtitle">Under-the-radar reads from the collection.</p></div>
+            <a class="subtle-link" href="#gems">See all gems <span aria-hidden="true">↗</span></a>
+          </div>
+          <div id="hidden-gems-list" class="gems-strip"></div>
+        </section>
+
+        <section class="home-trending" aria-labelledby="trending-heading">
+          <div class="home-section-heading">
+            <div><p class="eyebrow">FOLLOW YOUR CURIOSITY</p><h2 id="trending-heading">Trending subjects</h2></div>
+          </div>
+          <div id="trending-subjects" class="trending-list" aria-label="Browse subjects"></div>
+        </section>
+
+        <section class="library-stats" aria-label="Library statistics">
+          <div><span id="stat-total-books">—</span><small>Books in the collection</small></div>
+          <div><span id="stat-available-books">—</span><small>Available now</small></div>
+          <div><span id="stat-active-readers">—</span><small>Active readers</small></div>
+        </section>
+      </div>
+    </section>
+
+    <section id="page-discover" class="page-section discover-page" aria-labelledby="heading-discover" hidden>
+      <div class="discover-shell">
+        <header class="discover-heading">
+          <p class="eyebrow">A WORLD OF STORIES</p>
+          <h1 id="heading-discover">Find your next read.</h1>
+          <p class="page-description">Browse the collection by subject, interests, purpose, or the time you have for learning.</p>
+        </header>
+
+        <div id="discover-tabs" class="discover-tabs" role="tablist" aria-label="Ways to discover books">
+          <button id="discover-tab-subject" type="button" role="tab" aria-selected="true" aria-controls="discover-panel-subject" data-discover-tab="subject">By Subject</button>
+          <button id="discover-tab-interest" type="button" role="tab" aria-selected="false" aria-controls="discover-panel-interest" data-discover-tab="interest">By Interest</button>
+          <button id="discover-tab-purpose" type="button" role="tab" aria-selected="false" aria-controls="discover-panel-purpose" data-discover-tab="purpose">By Reading Purpose</button>
+          <button id="discover-tab-difficulty" type="button" role="tab" aria-selected="false" aria-controls="discover-panel-difficulty" data-discover-tab="difficulty">By Difficulty</button>
+        </div>
+
+        <div class="discover-tab-content">
+          <section id="discover-panel-subject" class="discover-tab-panel" role="tabpanel" aria-labelledby="discover-tab-subject">
+            <div class="discover-subject-tiles" id="discover-subject-tiles"></div>
+          </section>
+          <section id="discover-panel-interest" class="discover-tab-panel" role="tabpanel" aria-labelledby="discover-tab-interest" hidden>
+            <p class="discover-panel-intro">Choose what sounds like you. Matching books will appear below.</p>
+            <div id="discover-interest-chips" class="discover-choice-list"></div>
+          </section>
+          <section id="discover-panel-purpose" class="discover-tab-panel" role="tabpanel" aria-labelledby="discover-tab-purpose" hidden>
+            <p class="discover-panel-intro">What would you like this next read to help you do?</p>
+            <div id="discover-purpose-options" class="discover-choice-list"></div>
+          </section>
+          <section id="discover-panel-difficulty" class="discover-tab-panel" role="tabpanel" aria-labelledby="discover-tab-difficulty" hidden>
+            <p class="discover-panel-intro">Choose a reading level to see books at that pace.</p>
+            <div id="discover-difficulty-options" class="discover-choice-list"></div>
+          </section>
+        </div>
+
+        <section class="discover-moods" aria-labelledby="discover-mood-heading">
+          <div>
+            <p class="eyebrow">PICK A FEELING</p>
+            <h2 id="discover-mood-heading">Read for your mood</h2>
+          </div>
+          <div id="discover-mood-options" class="mood-choice-list" aria-label="Re-rank books by mood"></div>
+        </section>
+
+        <div class="discover-layout">
+          <aside class="discover-filters" aria-labelledby="discover-filters-heading">
+            <div class="discover-filter-heading">
+              <h2 id="discover-filters-heading">Refine results</h2>
+              <button id="discover-clear-filters" type="button" class="discover-clear">Clear all</button>
+            </div>
+            <label class="discover-search-label" for="discover-search">Search this collection</label>
+            <input id="discover-search" class="discover-search-input" type="search" placeholder="Title, author, or keyword">
+
+            <fieldset>
+              <legend>Subject</legend>
+              <div id="discover-subject-filters" class="discover-filter-options"></div>
+            </fieldset>
+            <fieldset>
+              <legend>Difficulty</legend>
+              <div id="discover-difficulty-filters" class="discover-filter-options"></div>
+            </fieldset>
+            <label for="discover-availability">Availability</label>
+            <select id="discover-availability">
+              <option value="all">All books</option>
+              <option value="available">Available now</option>
+              <option value="checked-out">Currently checked out</option>
+            </select>
+
+            <div class="range-filter">
+              <label for="discover-pages">Maximum pages <output id="discover-pages-value" for="discover-pages">1600</output></label>
+              <input id="discover-pages" type="range" min="100" max="1600" step="50" value="1600">
+            </div>
+            <div class="range-filter">
+              <label for="discover-rating">Minimum rating <output id="discover-rating-value" for="discover-rating">Any</output></label>
+              <input id="discover-rating" type="range" min="0" max="5" step="0.1" value="0">
+            </div>
+          </aside>
+
+          <div class="discover-results-column">
+            <div class="discover-results-toolbar">
+              <p id="discover-result-count" class="discover-result-count" role="status" aria-live="polite"></p>
+              <div class="discover-result-controls">
+                <label for="discover-sort">Sort by</label>
+                <select id="discover-sort">
+                  <option value="recommended">Recommended</option>
+                  <option value="rating">Top rated</option>
+                  <option value="title">Title A–Z</option>
+                  <option value="pages-asc">Fewest pages</option>
+                  <option value="pages-desc">Most pages</option>
+                  <option value="available">Available first</option>
+                </select>
+                <div class="discover-view-toggle" role="group" aria-label="Results layout">
+                  <button type="button" data-discover-view="grid" aria-label="Grid view" aria-pressed="true">▦</button>
+                  <button type="button" data-discover-view="list" aria-label="List view" aria-pressed="false">☷</button>
+                </div>
+              </div>
+            </div>
+            <div id="discover-results" class="discover-results view-grid"></div>
+            <div id="discover-empty" class="discover-empty" role="status" hidden>
+              <span aria-hidden="true">✧</span>
+              <h2>No books found</h2>
+              <p>Try widening your filters or choosing another subject.</p>
+              <button id="discover-empty-reset" type="button">Clear filters</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="page-matchmaker" class="page-section matchmaker-page" aria-labelledby="heading-matchmaker" hidden>
+      <div class="matchmaker-shell">
+        <header class="matchmaker-heading">
+          <p class="eyebrow">YOUR NEXT GREAT READ</p>
+          <h1 id="heading-matchmaker">Meet your next book.</h1>
+          <p>Tell us what you are curious about. Six quick questions turn your answers into a reading path from the books on our shelves.</p>
+        </header>
+
+        <div class="matchmaker-workspace">
+          <section class="matchmaker-chat-panel" aria-label="Book recommendation conversation">
+            <div class="matchmaker-chat-top">
+              <span class="matchmaker-assistant-mark" aria-hidden="true">✦</span>
+              <div><strong>Book Matchmaker</strong><small>Offline guide · grounded in the library catalog</small></div>
+              <span class="matchmaker-live-indicator"><i aria-hidden="true"></i> Ready</span>
+            </div>
+            <div id="matchmaker-chat-log" class="matchmaker-chat-log" role="log" aria-live="polite" aria-relevant="additions text" aria-label="Conversation"></div>
+            <div id="matchmaker-replies" class="matchmaker-replies" aria-label="Quick replies"></div>
+            <form id="matchmaker-input-form" class="matchmaker-input-form" autocomplete="off" hidden>
+              <label class="sr-only" for="matchmaker-input">Type your answer</label>
+              <input id="matchmaker-input" name="answer" type="text" maxlength="240" placeholder="Or type your own answer…" aria-describedby="matchmaker-input-error">
+              <button type="submit" aria-label="Send answer">Send <span aria-hidden="true">↗</span></button>
+            </form>
+            <p id="matchmaker-input-error" class="matchmaker-input-error" role="alert" aria-live="assertive"></p>
+          </section>
+
+          <aside class="matchmaker-guide" aria-labelledby="matchmaker-guide-heading">
+            <p class="eyebrow">A THOUGHTFUL SHORTLIST</p>
+            <h2 id="matchmaker-guide-heading">Six things we’ll consider</h2>
+            <ol id="matchmaker-steps" class="matchmaker-steps">
+              <li data-matchmaker-step="0"><span>01</span> Your interests</li>
+              <li data-matchmaker-step="1"><span>02</span> Reading level</li>
+              <li data-matchmaker-step="2"><span>03</span> What you know</li>
+              <li data-matchmaker-step="3"><span>04</span> Your goal</li>
+              <li data-matchmaker-step="4"><span>05</span> Time or page preference</li>
+              <li data-matchmaker-step="5"><span>06</span> Reading mood</li>
+            </ol>
+            <p class="matchmaker-privacy-note"><span aria-hidden="true">◈</span> Your answers stay in this browser. No network or AI service is needed.</p>
+          </aside>
+        </div>
+
+        <section id="matchmaker-answer" class="matchmaker-answer" aria-labelledby="matchmaker-answer-heading" hidden>
+          <div class="matchmaker-answer-heading">
+            <div>
+              <p class="eyebrow">A SHORTLIST MADE FOR YOU</p>
+              <h2 id="matchmaker-answer-heading" tabindex="-1">Your book matches</h2>
+              <p id="matchmaker-answer-summary"></p>
+            </div>
+            <button type="button" class="matchmaker-secondary-button" data-matchmaker-restart>Restart</button>
+          </div>
+          <div id="matchmaker-results" class="matchmaker-results"></div>
+
+          <section class="matchmaker-reading-order" aria-labelledby="matchmaker-order-heading">
+            <div>
+              <p class="eyebrow">A SUGGESTED PROGRESSION</p>
+              <h3 id="matchmaker-order-heading">Recommended reading order</h3>
+              <p>Arranged from a gentler starting point toward more advanced or prerequisite-heavy reads.</p>
+            </div>
+            <ol id="matchmaker-order-list"></ol>
+            <button id="matchmaker-start-journey" type="button" class="matchmaker-primary-button">Start journey <span aria-hidden="true">→</span></button>
+            <p id="matchmaker-journey-status" class="matchmaker-action-status" role="status" aria-live="polite"></p>
+          </section>
+
+          <section id="matchmaker-compare-tray" class="matchmaker-compare-tray" aria-labelledby="matchmaker-compare-heading" hidden>
+            <div class="matchmaker-compare-tray-heading">
+              <div><p class="eyebrow">SIDE BY SIDE</p><h3 id="matchmaker-compare-heading">Compare your picks</h3></div>
+              <button id="matchmaker-open-compare" type="button" class="matchmaker-secondary-button" disabled>Compare selected</button>
+              <button type="button" class="matchmaker-text-button" data-matchmaker-clear-compare>Clear</button>
+            </div>
+            <p id="matchmaker-compare-hint" class="matchmaker-compare-hint"></p>
+            <div id="matchmaker-comparison" class="matchmaker-comparison" hidden></div>
+          </section>
+        </section>
+      </div>
+    </section>
+    <section id="page-dna" class="page-section dna-page" aria-labelledby="heading-dna" hidden>
+      <div class="dna-shell">
+        <header class="dna-heading">
+          <p class="eyebrow">WHAT MAKES A BOOK, YOU?</p>
+          <h1 id="heading-dna">Discover your Book DNA.</h1>
+          <p>Ten thoughtful questions reveal how you like to explore, learn, create, and grow through books.</p>
+        </header>
+
+        <section id="dna-quiz" class="dna-quiz" aria-label="Book DNA quiz">
+          <div class="dna-progress-heading">
+            <span id="dna-question-count">Question 1 of 10</span>
+            <span id="dna-progress-percent">10%</span>
+          </div>
+          <div id="dna-progress" class="dna-progress" role="progressbar" aria-label="Quiz progress" aria-valuemin="0" aria-valuemax="10" aria-valuenow="1">
+            <span id="dna-progress-fill"></span>
+          </div>
+          <article id="dna-question-card" class="dna-question-card">
+            <span class="dna-question-kicker">A MOMENT TO REFLECT</span>
+            <h2 id="dna-question-title" tabindex="-1"></h2>
+            <div id="dna-options" class="dna-options" role="radiogroup" aria-labelledby="dna-question-title"></div>
+          </article>
+          <div class="dna-quiz-navigation">
+            <button id="dna-previous" class="dna-secondary-button" type="button" disabled>← Previous</button>
+            <p id="dna-quiz-message" role="status" aria-live="polite"></p>
+            <button id="dna-next" class="dna-primary-button" type="button" disabled>Continue <span aria-hidden="true">→</span></button>
+          </div>
+        </section>
+
+        <section id="dna-result" class="dna-result" aria-labelledby="dna-result-name" hidden>
+          <div class="dna-result-hero">
+            <div class="dna-result-copy">
+              <p class="eyebrow">YOUR READING PERSONALITY</p>
+              <p class="dna-result-overline">YOUR BOOK DNA IS</p>
+              <h2 id="dna-result-name"></h2>
+              <p id="dna-result-description" class="dna-result-description"></p>
+              <div class="dna-strengths">
+                <h3>Your strengths</h3>
+                <ul id="dna-strength-list"></ul>
+              </div>
+              <p class="dna-saved-note"><span aria-hidden="true">✦</span> Saved to your BOOKVERSE state and used to personalize recommendations.</p>
+            </div>
+            <div id="dna-radar" class="dna-radar"></div>
+          </div>
+
+          <section class="dna-share-section" aria-labelledby="dna-share-heading">
+            <div class="dna-share-heading">
+              <div><p class="eyebrow">A LITTLE SOMETHING TO SHARE</p><h3 id="dna-share-heading">Your reader identity card</h3></div>
+              <button id="dna-download-card" class="dna-secondary-button" type="button">Download share card</button>
+            </div>
+            <article id="dna-share-card" class="dna-share-card">
+              <div class="dna-share-brand"><span aria-hidden="true">B</span> BOOKVERSE</div>
+              <p>MY BOOK DNA</p>
+              <h4 id="dna-share-name"></h4>
+              <p id="dna-share-description"></p>
+              <div id="dna-share-traits" class="dna-share-traits"></div>
+              <span class="dna-share-footer">A universe of books, personalized for you.</span>
+            </article>
+          </section>
+
+          <section class="dna-matches-section" aria-labelledby="dna-matches-heading">
+            <div class="dna-section-heading">
+              <div><p class="eyebrow">SIX BOOKS TO BEGIN WITH</p><h3 id="dna-matches-heading">Matched to your DNA</h3></div>
+            </div>
+            <div id="dna-matching-books" class="dna-matching-books"></div>
+          </section>
+
+          <div class="dna-retake-row">
+            <p>People change, and reading tastes do too. You can retake the quiz whenever you like.</p>
+            <button id="dna-retake" class="dna-primary-button" type="button">Retake quiz <span aria-hidden="true">↻</span></button>
+          </div>
+        </section>
+      </div>
+    </section>
+    <section id="page-journeys" class="page-section journeys-page" aria-labelledby="heading-journeys" hidden>
+      <div class="journeys-shell">
+        <div id="journey-catalog-view" class="journey-catalog-view">
+          <header class="journey-page-heading">
+            <p class="eyebrow">READ YOUR WAY FORWARD</p>
+            <h1 id="heading-journeys" tabindex="-1">Choose a reading journey.</h1>
+            <p>Follow a thoughtful path through the collection, one stage and one book at a time.</p>
+          </header>
+          <div id="journey-catalog" class="journey-catalog-grid" aria-label="Available reading journeys"></div>
+        </div>
+
+        <div id="journey-detail-view" class="journey-detail-view" hidden>
+          <button id="journey-back" class="journey-back-button" type="button">← All journeys</button>
+          <header class="journey-detail-header">
+            <div class="journey-detail-copy">
+              <p class="eyebrow">YOUR LEARNING ROADMAP</p>
+              <h1 id="journey-detail-title" tabindex="-1"></h1>
+              <p id="journey-detail-description"></p>
+            </div>
+            <div class="journey-overall-progress">
+              <div id="journey-overall-ring" class="journey-progress-ring"></div>
+              <p id="journey-overall-label"></p>
+            </div>
+          </header>
+          <div id="journey-completion-badge" class="journey-completion-badge" role="status" hidden>
+            <span aria-hidden="true">✦</span>
+            <div><strong>Journey complete</strong><p>You’ve completed every book in this learning path.</p></div>
+          </div>
+          <div class="journey-toolbar">
+            <p id="journey-progress-label" aria-live="polite"></p>
+            <button id="journey-start" class="journey-start-button" type="button"></button>
+          </div>
+          <div id="journey-roadmap" class="journey-roadmap" aria-label="Journey stages"></div>
+        </div>
+      </div>
+    </section>
+    <section id="page-syllabus" class="page-section syllabus-page" aria-labelledby="heading-syllabus" hidden>
+      <div class="syllabus-shell">
+        <header class="syllabus-heading">
+          <p class="eyebrow">TURN YOUR SYLLABUS INTO A READING LIST</p>
+          <h1 id="heading-syllabus">Find the books that cover your course.</h1>
+          <p>Enter a subject and topics, then compare the collection by topic coverage and relevant chapters.</p>
+        </header>
+        <form id="syllabus-form" class="syllabus-form">
+          <div class="syllabus-form-heading">
+            <div><p class="eyebrow">START WITH YOUR COURSE</p><h2>What are you studying?</h2></div>
+            <button id="syllabus-preset-dbms" class="syllabus-preset-button" type="button">Load DBMS sample</button>
+          </div>
+          <label for="syllabus-subject">Subject or course name</label>
+          <input id="syllabus-subject" name="subject" type="text" placeholder="e.g. Database Management Systems" autocomplete="off">
+          <label for="syllabus-topics">Topics <span>Separate with commas or put one topic on each line.</span></label>
+          <textarea id="syllabus-topics" name="topics" rows="6" placeholder="ER diagrams&#10;SQL&#10;Normalization&#10;Transactions&#10;Indexing"></textarea>
+          <p id="syllabus-form-error" class="syllabus-form-error" role="status" aria-live="polite"></p>
+          <div class="syllabus-form-actions">
+            <button id="syllabus-upload" class="syllabus-secondary-button" type="button">Upload syllabus PDF or text</button>
+            <input id="syllabus-file" type="file" accept=".txt,.pdf,text/plain,application/pdf" hidden>
+            <button class="syllabus-submit-button" type="submit">Find matching books <span aria-hidden="true">→</span></button>
+          </div>
+          <p id="syllabus-file-message" class="syllabus-file-message" role="status" aria-live="polite"></p>
+        </form>
+        <section id="syllabus-results" class="syllabus-results" aria-labelledby="syllabus-results-heading" hidden>
+          <div class="syllabus-results-heading">
+            <div><p class="eyebrow">CATALOG COVERAGE</p><h2 id="syllabus-results-heading" tabindex="-1">Books for your syllabus</h2><p id="syllabus-results-summary"></p></div>
+          </div>
+          <div id="syllabus-results-list" class="syllabus-results-list"></div>
+        </section>
+      </div>
+    </section>
+    <section id="page-book" class="page-section book-detail-page" aria-labelledby="book-detail-title" hidden>
+      <div class="book-detail-shell">
+        <button id="book-detail-back" class="book-detail-back" type="button">← Back to Discover</button>
+        <div id="book-detail-content"></div>
+        <div id="book-detail-alternatives"></div>
+      </div>
+    </section>
+    <section id="page-compare" class="page-section compare-page" aria-labelledby="heading-compare" hidden>
+      <div class="compare-shell">
+        <header class="compare-heading">
+          <p class="eyebrow">FIND YOUR FIT</p>
+          <h1 id="heading-compare">Compare books</h1>
+          <p>Look at catalog details side by side, then get a goal-based pick.</p>
+        </header>
+        <form id="compare-form" class="compare-form">
+          <fieldset>
+            <legend>Choose two or three books</legend>
+            <div class="compare-selectors">
+              <label for="compare-book-1">Book 1<select id="compare-book-1" name="book1"><option value="">Choose a book</option></select></label>
+              <label for="compare-book-2">Book 2<select id="compare-book-2" name="book2"><option value="">Choose a book</option></select></label>
+              <label for="compare-book-3">Book 3 <span>(optional)</span><select id="compare-book-3" name="book3"><option value="">Choose a book</option></select></label>
+            </div>
+          </fieldset>
+          <label for="compare-goal">What is your goal?</label>
+          <input id="compare-goal" name="goal" type="text" placeholder="e.g. Learn SQL for my database course">
+          <div class="compare-form-actions">
+            <button type="submit" class="compare-primary-button">Compare books <span aria-hidden="true">→</span></button>
+            <p id="compare-form-message" role="status" aria-live="polite"></p>
+          </div>
+        </form>
+        <section id="compare-results" class="compare-results" aria-labelledby="compare-results-heading" hidden>
+          <div class="compare-results-heading">
+            <div><p class="eyebrow">SIDE BY SIDE</p><h2 id="compare-results-heading" tabindex="-1">The details that matter</h2></div>
+            <button id="compare-help-button" class="compare-secondary-button" type="button">Help me choose</button>
+          </div>
+          <div id="compare-table-wrap" class="compare-table-wrap"></div>
+          <p id="compare-help-output" class="compare-help-output" role="status" aria-live="polite" hidden></p>
+        </section>
+      </div>
+    </section>
+    <section id="page-careers" class="page-section career-page" aria-labelledby="heading-careers" hidden>
+      <div class="career-shell">
+        <header class="career-heading">
+          <p class="eyebrow">READ TOWARD WHAT'S NEXT</p>
+          <h1 id="heading-careers">Build your career bookshelf.</h1>
+          <p>Explore the knowledge areas behind a career, then use your shelf to see the progress you have already made.</p>
+        </header>
+        <div class="career-picker">
+          <label for="career-select">Choose a career path</label>
+          <select id="career-select"></select>
+          <p id="career-personalization" role="status" aria-live="polite"></p>
+        </div>
+        <section id="career-progress-summary" class="career-progress-summary" aria-label="Career path progress"></section>
+        <div id="career-areas" class="career-areas"></div>
+      </div>
+    </section>
+    <section id="page-gems" class="page-section gems-page" aria-labelledby="heading-gems" hidden>
+      <div class="gems-shell">
+        <header class="gems-heading">
+          <p class="eyebrow">HIDDEN IN PLAIN SIGHT</p>
+          <h1 id="heading-gems">Find a gem worth keeping.</h1>
+          <p>Thoughtful, under-the-radar books from the BOOKVERSE catalog, brought forward for your interests and goals.</p>
+        </header>
+        <p id="gems-personalization" class="gems-personalization" role="status" aria-live="polite"></p>
+        <div id="gems-results" class="gems-results"></div>
+        <p id="gems-empty" class="gems-empty" hidden>No hidden gems are currently listed in the catalog.</p>
+      </div>
+    </section>
+    <section id="page-shelf" class="page-section shelf-page" aria-labelledby="heading-shelf" hidden>
+      <div class="shelf-shell">
+        <header class="shelf-heading">
+          <p class="eyebrow">YOUR READING LIFE</p>
+          <h1 id="heading-shelf">My Shelf</h1>
+          <p>Keep your reading moving, one book at a time.</p>
+        </header>
+        <section class="shelf-profile-summary" aria-label="Your reading profile">
+          <div><strong id="shelf-stat-completed">0</strong><span>Books completed</span></div>
+          <div><strong id="shelf-stat-streak">0</strong><span>Day streak</span></div>
+          <div><strong id="shelf-stat-xp">0</strong><span>XP earned</span></div>
+          <div><strong id="shelf-stat-level">1</strong><span>Reader level</span></div>
+          <div><strong id="shelf-stat-dna">Undiscovered</strong><span>Book DNA</span></div>
+        </section>
+        <div id="shelf-tabs" class="shelf-tabs" role="tablist" aria-label="Reading shelves"></div>
+        <section id="shelf-tab-panel" class="shelf-tab-panel" role="tabpanel" tabindex="0" aria-labelledby="shelf-tab-want-to-read">
+          <div class="shelf-panel-heading">
+            <div><h2 id="shelf-view-heading">Want to Read</h2><p id="shelf-view-description"></p></div>
+            <p class="shelf-drag-hint">Drag a book to a shelf tab or drop zone to move it.</p>
+          </div>
+          <div id="shelf-drop-zones" class="shelf-drop-zones" aria-hidden="true"></div>
+          <div id="shelf-book-list" class="shelf-book-list"></div>
+          <p id="shelf-empty" class="shelf-empty" hidden></p>
+        </section>
+      </div>
+    </section>
+    <section id="page-challenges" class="page-section challenges-page" aria-labelledby="heading-challenges" hidden>
+      <div class="challenges-shell">
+        <header class="challenges-heading">
+          <p class="eyebrow">A LITTLE READING ADVENTURE</p>
+          <h1 id="heading-challenges">Monthly Challenges</h1>
+          <p>Build a reading rhythm, earn XP, and unlock badges as you go.</p>
+        </header>
+        <section class="challenge-stats" aria-label="Your challenge stats">
+          <div><strong id="challenge-stat-xp">0</strong><span>XP</span></div>
+          <div><strong id="challenge-stat-level">1</strong><span>Level</span></div>
+          <div><strong id="challenge-stat-streak">0</strong><span>Day streak</span></div>
+          <div><strong id="challenge-stat-badges">0</strong><span>Badges</span></div>
+        </section>
+        <div class="challenge-main-grid">
+          <section class="challenge-panel" aria-labelledby="challenge-calendar-heading">
+            <div class="challenge-panel-heading"><div><p class="eyebrow">YOUR RHYTHM</p><h2 id="challenge-calendar-heading">Streak calendar</h2></div><strong id="challenge-calendar-month"></strong></div>
+            <p class="challenge-calendar-key"><span aria-hidden="true"></span> Pages logged today</p>
+            <div id="streak-calendar" class="streak-calendar" role="grid" aria-label="Reading activity calendar"></div>
+            <form id="challenge-pages-form" class="challenge-pages-form">
+              <label for="challenge-pages-input">Pages read today</label>
+              <div><input id="challenge-pages-input" type="number" min="1" max="1000" step="1" inputmode="numeric" required><button type="submit">Log pages</button></div>
+              <p>Self-reported; days with 20 or more pages count toward the 7-day challenge.</p>
+              <p id="challenge-pages-message" role="status" aria-live="polite"></p>
+            </form>
+          </section>
+          <section class="challenge-panel challenge-list-panel" aria-labelledby="monthly-challenges-heading">
+            <div class="challenge-panel-heading"><div><p class="eyebrow">A FRESH PAGE EACH MONTH</p><h2 id="monthly-challenges-heading">This month’s challenges</h2></div></div>
+            <div id="challenge-list" class="challenge-list"></div>
+          </section>
+        </div>
+        <section class="challenge-panel" aria-labelledby="challenge-badges-heading">
+          <div class="challenge-panel-heading"><div><p class="eyebrow">MILESTONES</p><h2 id="challenge-badges-heading">Badges</h2></div></div>
+          <div id="challenge-badges" class="challenge-badges"></div>
+        </section>
+        <section class="challenge-panel" aria-labelledby="challenge-leaderboard-heading">
+          <div class="challenge-panel-heading"><div><p class="eyebrow">FRIENDLY MOTIVATION</p><h2 id="challenge-leaderboard-heading">Reader leaderboard</h2></div><span class="challenge-sample-label">Includes sample readers</span></div>
+          <ol id="challenge-leaderboard" class="challenge-leaderboard"></ol>
+        </section>
+      </div>
+    </section>
+    <section id="page-circles" class="page-section circles-page" aria-labelledby="heading-circles" hidden>
+      <div class="circles-shell">
+        <header class="circles-heading">
+          <p class="eyebrow">READ BETTER TOGETHER</p>
+          <h1 id="heading-circles">Find your reading circle.</h1>
+          <p>Meet readers, share progress, and make room for thoughtful conversation.</p>
+        </header>
+        <aside class="community-guidelines" aria-labelledby="community-guidelines-heading">
+          <span class="guidelines-mark" aria-hidden="true">✦</span>
+          <div><h2 id="community-guidelines-heading">A welcoming space for every reader</h2><p>Be kind, keep discussions about books, and respect each other's privacy. Inappropriate language is blocked; use Report to flag a concern for the librarian.</p></div>
+        </aside>
+        <section id="circle-catalog-view" class="circle-catalog-view" aria-label="Browse reading circles">
+          <div class="circle-catalog-toolbar">
+            <div><label for="circle-search">Find a circle</label><input id="circle-search" type="search" placeholder="Search by name or topic"></div>
+            <button id="show-create-circle" class="circle-primary-button" type="button">Create a circle <span aria-hidden="true">＋</span></button>
+          </div>
+          <p id="circle-catalog-status" class="circle-status" role="status" aria-live="polite"></p>
+          <div id="circle-list" class="circle-grid"></div>
+          <form id="circle-create-form" class="circle-form circle-create-form" hidden>
+            <div><p class="eyebrow">START SOMETHING TOGETHER</p><h2>Create a reading circle</h2></div>
+            <div class="circle-form-grid">
+              <label for="circle-create-name">Circle name<input id="circle-create-name" name="name" type="text" maxlength="48" required></label>
+              <label for="circle-create-topic">Topic<input id="circle-create-topic" name="topic" type="text" maxlength="60" placeholder="e.g. Modern fiction" required></label>
+              <label class="circle-form-wide" for="circle-create-description">Description<textarea id="circle-create-description" name="description" rows="3" maxlength="240" required></textarea></label>
+            </div>
+            <p id="circle-create-error" class="circle-form-error" role="alert" aria-live="assertive"></p>
+            <div class="circle-form-actions"><button class="circle-primary-button" type="submit">Create circle</button><button id="cancel-create-circle" class="circle-secondary-button" type="button">Cancel</button></div>
+          </form>
+        </section>
+        <section id="circle-detail-view" class="circle-detail-view" aria-label="Reading circle details" hidden>
+          <button id="circle-back" class="circle-back-button" type="button">← All circles</button>
+          <div id="circle-detail-content"></div>
+        </section>
+      </div>
+    </section>
+    <section id="page-admin" class="page-section admin-page" aria-labelledby="heading-admin" hidden>
+      <div class="admin-shell">
+        <header class="admin-heading">
+          <div><p class="eyebrow">LIBRARY WORKSPACE · DEMO ADMIN</p><h1 id="heading-admin">Library administration</h1><p>Manage the local catalog, review requests, and keep an eye on library activity.</p></div>
+          <div class="admin-role-switch">
+            <label for="admin-demo-role">Demo role switch</label>
+            <select id="admin-demo-role">
+              <option value="librarian@bookverse.com">Demo Librarian · admin</option>
+              <option value="student@bookverse.com">Demo Student · member</option>
+            </select>
+            <button id="admin-switch-role" type="button">Switch account</button>
+          </div>
+        </header>
+        <p class="admin-local-note"><span aria-hidden="true">◈</span> Demo changes are saved in this browser only. Analytics include illustrative sample activity.</p>
+        <section id="admin-summary" class="admin-summary" aria-label="Library overview"></section>
+        <section class="admin-analytics-section" aria-labelledby="admin-analytics-heading">
+          <div class="admin-section-heading"><div><p class="eyebrow">A QUICK PULSE</p><h2 id="admin-analytics-heading">Library analytics</h2></div><span class="admin-sample-label">Sample activity + local catalog data</span></div>
+          <div class="admin-chart-grid">
+            <article class="admin-chart-card"><h3>Most searched subjects</h3><div id="admin-chart-searches"></div></article>
+            <article class="admin-chart-card"><h3>Books currently borrowed</h3><div id="admin-chart-borrowed"></div></article>
+            <article class="admin-chart-card"><h3>Popular journeys</h3><div id="admin-chart-journeys"></div></article>
+            <article class="admin-chart-card"><h3>Book DNA distribution</h3><div id="admin-chart-dna"></div></article>
+            <article class="admin-chart-card admin-chart-wide"><h3>Collection availability</h3><div id="admin-chart-availability"></div></article>
+          </div>
+        </section>
+        <section class="admin-panel" aria-labelledby="admin-books-heading">
+          <div class="admin-section-heading"><div><p class="eyebrow">THE CATALOG</p><h2 id="admin-books-heading">Manage books</h2></div><button id="admin-add-book" class="circle-primary-button" type="button">Add a book <span aria-hidden="true">＋</span></button></div>
+          <label class="admin-search-label" for="admin-book-search">Search catalog</label>
+          <input id="admin-book-search" class="admin-search-input" type="search" placeholder="Title, author, or subject">
+          <form id="admin-book-form" class="admin-book-form" hidden>
+            <input id="admin-book-id" type="hidden">
+            <div class="admin-form-heading"><div><p class="eyebrow">CATALOG RECORD</p><h3 id="admin-book-form-heading">Add a book</h3></div><button id="admin-cancel-book" class="circle-secondary-button" type="button">Cancel</button></div>
+            <div class="admin-book-form-grid">
+              <label for="admin-book-title">Title<input id="admin-book-title" required maxlength="140"></label>
+              <label for="admin-book-author">Author<input id="admin-book-author" required maxlength="100"></label>
+              <label for="admin-book-subject">Subject<input id="admin-book-subject" required maxlength="80"></label>
+              <label for="admin-book-difficulty">Difficulty<select id="admin-book-difficulty"><option>Beginner</option><option>Intermediate</option><option>Advanced</option></select></label>
+              <label for="admin-book-pages">Pages<input id="admin-book-pages" type="number" min="1" step="1" required></label>
+              <label for="admin-book-year">Year<input id="admin-book-year" type="number" min="1" step="1" required></label>
+              <label for="admin-book-publisher">Publisher<input id="admin-book-publisher" maxlength="100"></label>
+              <label for="admin-book-edition">Edition<input id="admin-book-edition" maxlength="40"></label>
+              <label for="admin-book-rating">Rating (0–5)<input id="admin-book-rating" type="number" min="0" max="5" step="0.1" required></label>
+              <label for="admin-book-total">Total copies<input id="admin-book-total" type="number" min="0" step="1" required></label>
+              <label for="admin-book-available">Available copies<input id="admin-book-available" type="number" min="0" step="1" required></label>
+              <label for="admin-book-reserved">Reserved copies<input id="admin-book-reserved" type="number" min="0" step="1" required></label>
+              <label for="admin-book-color">Cover color<input id="admin-book-color" type="color" value="#24445f"></label>
+              <label class="admin-book-wide" for="admin-book-description">Description<textarea id="admin-book-description" rows="3" maxlength="500"></textarea></label>
+              <label class="admin-book-wide" for="admin-book-tags">Tags <span>Comma-separated</span><input id="admin-book-tags"></label>
+              <label class="admin-book-wide" for="admin-book-topics">Topics covered <span>Comma-separated or one per line</span><textarea id="admin-book-topics" rows="3"></textarea></label>
+              <label class="admin-book-wide" for="admin-book-prerequisites">Prerequisites <span>Comma-separated or one per line</span><textarea id="admin-book-prerequisites" rows="2"></textarea></label>
+              <label class="admin-book-wide" for="admin-book-purposes">Reading purposes <span>learn, academic, placements, career, entertainment, personal-growth</span><input id="admin-book-purposes" value="learn, academic"></label>
+              <label class="admin-book-wide" for="admin-book-gem-reason">Hidden gem note (optional)<textarea id="admin-book-gem-reason" rows="2"></textarea></label>
+            </div>
+            <p id="admin-book-error" class="circle-form-error" role="alert" aria-live="assertive"></p>
+            <button class="circle-primary-button" type="submit">Save catalog record</button>
+          </form>
+          <div id="admin-book-list" class="admin-book-list"></div>
+        </section>
+        <section class="admin-panel" aria-labelledby="admin-reservations-heading">
+          <div class="admin-section-heading"><div><p class="eyebrow">READER REQUESTS</p><h2 id="admin-reservations-heading">Reservations and notifications</h2></div></div>
+          <div id="admin-reservations" class="admin-request-list"></div>
+        </section>
+        <section class="admin-panel" aria-labelledby="admin-reports-heading">
+          <div class="admin-section-heading"><div><p class="eyebrow">COMMUNITY CARE</p><h2 id="admin-reports-heading">Moderation queue</h2></div><span id="admin-report-count" class="admin-report-count"></span></div>
+          <div id="admin-moderation-queue" class="admin-request-list"></div>
+        </section>
+      </div>
+    </section>
+    <section id="page-login" class="page-section auth-page" aria-labelledby="heading-login" hidden>
+      <div class="auth-brand-panel">
+        <a class="auth-brand" href="#home"><span class="brand-mark" aria-hidden="true">B</span> BOOKVERSE</a>
+        <div class="auth-floating-book auth-book-one" aria-hidden="true"><span>01</span></div>
+        <div class="auth-floating-book auth-book-two" aria-hidden="true"><span>02</span></div>
+        <div class="auth-floating-book auth-book-three" aria-hidden="true"><span>03</span></div>
+        <div class="auth-brand-copy">
+          <p class="eyebrow">A LIBRARY THAT KNOWS YOU</p>
+          <h1>A universe of books,<br><em>personalized for you.</em></h1>
+          <p>Find your next chapter, one thoughtful read at a time.</p>
+        </div>
+        <span class="auth-brand-foot">A PLACE FOR EVERY KIND OF CURIOUS</span>
+      </div>
+      <div class="auth-form-panel">
+        <div class="auth-card">
+          <p class="eyebrow">WELCOME TO BOOKVERSE</p>
+          <h2 id="heading-login">Your reading life starts here.</h2>
+          <div class="auth-tabs" role="tablist" aria-label="Account access">
+            <button type="button" id="login-tab" role="tab" aria-selected="true" aria-controls="login-panel" data-auth-mode="login">Log in</button>
+            <button type="button" id="signup-tab" role="tab" aria-selected="false" aria-controls="signup-panel" data-auth-mode="signup">Sign up</button>
+          </div>
+
+          <form id="login-form" class="auth-form" novalidate>
+            <div id="login-panel" role="tabpanel" aria-labelledby="login-tab">
+              <label for="login-email">Email address</label>
+              <input id="login-email" name="email" type="email" autocomplete="username" required>
+              <p class="field-error" data-error-for="login-email" aria-live="polite"></p>
+              <label for="login-password">Password</label>
+              <div class="password-field">
+                <input id="login-password" name="password" type="password" autocomplete="current-password" required>
+                <button class="password-toggle" type="button" data-password-toggle="login-password" aria-label="Show password" aria-pressed="false">Show</button>
+              </div>
+              <p class="field-error" data-error-for="login-password" aria-live="polite"></p>
+              <div class="auth-options">
+                <label class="check-label"><input type="checkbox" name="remember" checked> <span>Remember me</span></label>
+                <button class="text-button" type="button" data-open-reset>Forgot password?</button>
+              </div>
+              <p id="login-error" class="form-error" role="alert" aria-live="polite"></p>
+              <button class="auth-submit" type="submit">Log in <span aria-hidden="true">↗</span></button>
+            </div>
+          </form>
+
+          <form id="signup-form" class="auth-form" novalidate hidden>
+            <div id="signup-panel" role="tabpanel" aria-labelledby="signup-tab">
+              <label for="signup-name">Full name</label>
+              <input id="signup-name" name="name" type="text" autocomplete="name" required>
+              <p class="field-error" data-error-for="signup-name" aria-live="polite"></p>
+              <label for="signup-email">Email address</label>
+              <input id="signup-email" name="email" type="email" autocomplete="email" required>
+              <p class="field-error" data-error-for="signup-email" aria-live="polite"></p>
+              <label for="signup-password">Password</label>
+              <div class="password-field">
+                <input id="signup-password" name="password" type="password" autocomplete="new-password" required aria-describedby="password-strength-label">
+                <button class="password-toggle" type="button" data-password-toggle="signup-password" aria-label="Show password" aria-pressed="false">Show</button>
+              </div>
+              <div class="strength-meter" role="meter" aria-label="Password strength" aria-valuemin="0" aria-valuemax="4" aria-valuenow="0">
+                <span></span><span></span><span></span><span></span>
+              </div>
+              <p id="password-strength-label" class="strength-label">Use at least 6 characters.</p>
+              <p class="field-error" data-error-for="signup-password" aria-live="polite"></p>
+              <label for="signup-confirm">Confirm password</label>
+              <div class="password-field">
+                <input id="signup-confirm" name="confirmPassword" type="password" autocomplete="new-password" required>
+                <button class="password-toggle" type="button" data-password-toggle="signup-confirm" aria-label="Show password" aria-pressed="false">Show</button>
+              </div>
+              <p class="field-error" data-error-for="signup-confirm" aria-live="polite"></p>
+              <label for="signup-reader-type">I am a</label>
+              <select id="signup-reader-type" name="readerType">
+                <option value="Student">Student</option>
+                <option value="Graduate">Graduate</option>
+                <option value="General reader">General reader</option>
+              </select>
+              <p id="signup-error" class="form-error" role="alert" aria-live="polite"></p>
+              <button class="auth-submit" type="submit">Create your account <span aria-hidden="true">↗</span></button>
+            </div>
+          </form>
+
+          <div class="demo-access">
+            <p>Or step into the demo</p>
+            <button type="button" data-demo-login="student@bookverse.com">Continue as Demo Student</button>
+            <button type="button" data-demo-login="librarian@bookverse.com">Continue as Demo Librarian</button>
+            <button type="button" class="guest-button" data-continue-guest>Continue as Guest</button>
+          </div>
+          <p class="auth-disclaimer">Demo authentication is for demonstration only. Do not use a real password.</p>
+        </div>
+      </div>
+    </section>
+    <section id="page-profile" class="page-section" aria-labelledby="heading-profile" hidden>
+      <div class="profile-layout">
+        <div class="profile-heading">
+          <p class="eyebrow">YOUR BOOKVERSE</p>
+          <h1 id="heading-profile">Reader profile</h1>
+          <p class="page-description">Shape the kind of reading life you want to build.</p>
+        </div>
+        <div class="profile-stats" aria-label="Reading stats">
+          <div><span id="profile-dna">Not discovered</span><small>Book DNA</small></div>
+          <div><span id="profile-xp">0 XP</span><small>Experience</small></div>
+          <div><span id="profile-level">Level 1</span><small>Reader level</small></div>
+          <div><span id="profile-streak">0 days</span><small>Reading streak</small></div>
+        </div>
+        <form id="profile-form" class="profile-card">
+          <h2>Your details</h2>
+          <label for="profile-name">Full name</label>
+          <input id="profile-name" name="name" type="text" required>
+          <fieldset class="interest-picker">
+            <legend>Interests</legend>
+            <div id="profile-interests" class="interest-chips"></div>
+          </fieldset>
+          <label for="profile-reading-level">Reading level</label>
+          <select id="profile-reading-level" name="readingLevel">
+            <option>Beginner</option><option>Intermediate</option><option>Advanced</option>
+          </select>
+          <label for="profile-career-goal">Career goal</label>
+          <select id="profile-career-goal" name="careerGoal">
+            <option value="">Choose a direction</option>
+            <option value="software-developer">Software Developer</option>
+            <option value="data-analyst">Data Analyst</option>
+            <option value="cybersecurity-engineer">Cybersecurity Engineer</option>
+            <option value="business-analyst">Business Analyst</option>
+            <option value="entrepreneur">Entrepreneur</option>
+            <option value="researcher">Researcher</option>
+          </select>
+          <label for="profile-weekly-goal">Weekly reading goal (minutes)</label>
+          <input id="profile-weekly-goal" name="weeklyGoal" type="number" min="15" max="300" step="15">
+          <p id="profile-error" class="form-error" role="alert" aria-live="polite"></p>
+          <button class="auth-submit" type="submit">Save profile</button>
+        </form>
+        <form id="password-form" class="profile-card">
+          <h2>Change password</h2>
+          <label for="current-password">Current password</label>
+          <input id="current-password" type="password" autocomplete="current-password" required>
+          <label for="new-password">New password</label>
+          <input id="new-password" type="password" autocomplete="new-password" minlength="6" required>
+          <label for="confirm-new-password">Confirm new password</label>
+          <input id="confirm-new-password" type="password" autocomplete="new-password" required>
+          <p id="password-change-error" class="form-error" role="alert" aria-live="polite"></p>
+          <button class="secondary-button" type="submit">Update password</button>
+        </form>
+        <div class="profile-card danger-zone">
+          <h2>Account</h2>
+          <p>Delete your demo profile and its saved reading data from this browser.</p>
+          <button id="delete-account" class="danger-button" type="button">Delete my account</button>
+        </div>
+      </div>
+    </section>
+    <section id="page-access-denied" class="page-section" aria-labelledby="heading-access-denied" hidden>
+      <div class="page-content">
+        <p class="eyebrow">A PRIVATE LIBRARY SPACE</p>
+        <h1 id="heading-access-denied">Access denied</h1>
+        <p class="page-description">This area is available to library administrators only.</p>
+        <a class="primary-link" href="#home">Return home <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+    <section id="page-404" class="page-section" aria-labelledby="heading-404" hidden>
+      <div class="page-content"><p class="eyebrow">A LITTLE OFF THE MAP</p><h1 id="heading-404">Page not found</h1><p class="page-description">We couldn't find that page. Let's find our way back.</p><a class="primary-link" href="#home">Back to home <span aria-hidden="true">↗</span></a></div>
+    </section>
+  </main>
+
+  <aside class="library-assistant" aria-label="Ask the Library" inert>
+    <section id="library-assistant-panel" class="library-assistant-panel" role="dialog" aria-labelledby="library-assistant-title" hidden>
+      <header class="library-assistant-header">
+        <span class="assistant-sparkle" aria-hidden="true">✦</span>
+        <div><h2 id="library-assistant-title">Ask the Library</h2><p>Answers use BOOKVERSE catalog data only.</p></div>
+        <button id="library-assistant-close" class="library-assistant-close" type="button" aria-label="Close Ask the Library">×</button>
+      </header>
+      <div id="library-assistant-log" class="library-assistant-log" role="log" aria-live="polite" aria-relevant="additions text" aria-label="Ask the Library conversation"></div>
+      <div class="library-assistant-prompts" aria-label="Example questions">
+        <button type="button" data-library-prompt="Beginner-friendly Python books">Beginner Python</button>
+        <button type="button" data-library-prompt="Psychology under 300 pages">Psychology under 300 pages</button>
+        <button type="button" data-library-prompt="Books for placements">For placements</button>
+      </div>
+      <form id="library-assistant-form" class="library-assistant-form" autocomplete="off">
+        <label class="sr-only" for="library-assistant-input">Ask about books in the library</label>
+        <input id="library-assistant-input" name="question" type="text" maxlength="240" placeholder="Ask about books, topics, or goals…" required>
+        <button type="submit" aria-label="Send question">Send <span aria-hidden="true">↗</span></button>
+      </form>
+    </section>
+    <button id="library-assistant-launcher" class="library-assistant-launcher" type="button" aria-expanded="false" aria-controls="library-assistant-panel">
+      <span class="assistant-sparkle" aria-hidden="true">✦</span>
+      <span>Ask the Library</span>
+    </button>
+  </aside>
+
+  <footer class="site-footer" inert>
+    <a class="footer-brand" href="#home">BOOKVERSE</a>
+    <p>A universe of books, personalized for you.</p>
+    <button id="demo-mode-button" class="demo-mode-button" type="button">Demo Mode</button>
+    <span class="footer-note">Made for curious minds.</span>
+  </footer>
+
+  <div id="onboarding-modal" class="modal-backdrop" hidden>
+    <section class="modal-card" role="dialog" aria-modal="true" aria-labelledby="onboarding-title" aria-describedby="onboarding-intro">
+      <button class="modal-close" type="button" data-close-onboarding aria-label="Close onboarding">×</button>
+      <p class="eyebrow">A FEW THINGS ABOUT YOU</p>
+      <h2 id="onboarding-title">Make this library yours.</h2>
+      <p id="onboarding-intro" class="page-description">Choose a few preferences to personalize your recommendations. You can change them any time.</p>
+      <form id="onboarding-form">
+        <fieldset class="interest-picker">
+          <legend>What are you curious about?</legend>
+          <div id="onboarding-interests" class="interest-chips"></div>
+        </fieldset>
+        <label for="onboarding-level">Your reading level</label>
+        <select id="onboarding-level"><option>Beginner</option><option>Intermediate</option><option>Advanced</option></select>
+        <label for="onboarding-career">A career direction (optional)</label>
+        <select id="onboarding-career">
+          <option value="">Still exploring</option>
+          <option value="software-developer">Software Developer</option><option value="data-analyst">Data Analyst</option>
+          <option value="cybersecurity-engineer">Cybersecurity Engineer</option><option value="business-analyst">Business Analyst</option>
+          <option value="entrepreneur">Entrepreneur</option><option value="researcher">Researcher</option>
+        </select>
+        <div class="modal-actions">
+          <button class="auth-submit" type="submit">Save my preferences</button>
+          <button class="secondary-button" type="button" data-demo-onboarding hidden>Try Demo Mode</button>
+          <button type="button" class="text-button" data-close-onboarding>Maybe later</button>
+        </div>
+      </form>
+    </section>
+  </div>
+
+  <div id="reset-modal" class="modal-backdrop" hidden>
+    <section class="modal-card modal-small" role="dialog" aria-modal="true" aria-labelledby="reset-title">
+      <button class="modal-close" type="button" data-close-reset aria-label="Close dialog">×</button>
+      <p class="eyebrow">DEMO ACCOUNT HELP</p>
+      <h2 id="reset-title">Password reset</h2>
+      <p>Automated email resets are not connected in this demo. Use the demo sign-in buttons, or create a new account with an email address not already registered.</p>
+      <button class="auth-submit" type="button" data-close-reset>Got it</button>
+    </section>
+  </div>
+
+  <div id="toast-region" class="toast-region" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
