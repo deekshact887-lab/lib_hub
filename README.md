@@ -2,7 +2,7 @@
 
 ## Live Website
 
-https://libraryhub-six-beta.vercel.app/
+https://resume-alpha-eosin.vercel.app/
 
 ## Project Overview
 
