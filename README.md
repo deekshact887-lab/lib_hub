@@ -2,7 +2,7 @@
 
 ## Live Website
 
-https://resume-alpha-eosin.vercel.app/
+https://libraryhub-ashy.vercel.app/
 
 ## Project Overview
 
